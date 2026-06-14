@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEDAK MEDIA — Digital Marketing Malaysia</title>
+<meta name="description" content="Meta Ads + Professional Websites for Malaysian businesses. Get more customers. Pay less than KL agencies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+
+/* ── TOKENS ── */
+:root{
+  --void:#0D0D0D;
+  --surface:#161616;
+  --surface2:#1E1E1E;
+  --fire:#FF3300;
+  --ember:#FF5533;
+  --white:#F2F0ED;
+  --muted:#686868;
+  --border:#242424;
+  --font-d:'Bebas Neue',sans-serif;
+  --font-b:'DM Sans',sans-serif;
+}
+
+/* ── BASE ── */
+body{
+  background:var(--void);
+  color:var(--white);
+  font-family:var(--font-b);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── GRAIN ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+  opacity:.028;
+  pointer-events:none;
+  z-index:9000;
+  mix-blend-mode:overlay;
+  animation:grain 0.4s steps(8) infinite;
+}
+@keyframes grain{
+  0%{transform:translate(0,0);}
+  14%{transform:translate(-2%,-3%);}
+  28%{transform:translate(3%,1%);}
+  42%{transform:translate(-1%,3%);}
+  57%{transform:translate(2%,-2%);}
+  71%{transform:translate(-3%,2%);}
+  85%{transform:translate(1%,-1%);}
+  100%{transform:translate(0,0);}
+}
+
+/* ── CURSOR ── */
+#cur{
+  position:fixed;
+  width:10px;height:10px;
+  background:var(--fire);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform .12s ease;
+  mix-blend-mode:exclusion;
+}
+#cur-ring{
+  position:fixed;
+  width:36px;height:36px;
+  border:1.5px solid var(--fire);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9998;
+  transform:translate(-50%,-50%);
+  opacity:.5;
+  transition:width .3s,height .3s;
+}
+
+/* ── FLOATING WA BUTTON ── */
+.wa-float{
+  position:fixed;
+  bottom:2rem;right:2rem;
+  z-index:8000;
+  width:56px;height:56px;
+  background:#25D366;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 32px rgba(37,211,102,.4);
+  transition:transform .25s,box-shadow .25s;
+  animation:wa-pulse 2.5s ease infinite;
+}
+.wa-float:hover{transform:scale(1.12);box-shadow:0 16px 48px rgba(37,211,102,.5);}
+@keyframes wa-pulse{
+  0%,100%{box-shadow:0 8px 32px rgba(37,211,102,.4);}
+  50%{box-shadow:0 8px 48px rgba(37,211,102,.7),0 0 0 12px rgba(37,211,102,.08);}
+}
+.wa-float svg{width:28px;height:28px;fill:#fff;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:5000;
+  padding:1.25rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(13,13,13,.85);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  transition:border-color .4s;
+}
+nav.scrolled{border-bottom-color:rgba(255,51,0,.25);}
+.nav-logo{
+  font-family:var(--font-d);
+  font-size:1.7rem;
+  letter-spacing:.12em;
+  color:var(--white);
+  text-decoration:none;
+}
+.nav-logo span{color:var(--fire);}
+.nav-links{
+  display:flex;gap:2.5rem;list-style:none;
+}
+.nav-links a{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.78rem;
+  font-weight:500;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--white);}
+.nav-cta-btn{
+  background:var(--fire);
+  color:#fff;
+  border:none;
+  padding:.65rem 1.6rem;
+  font-family:var(--font-b);
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  cursor:none;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:.4rem;
+  transition:background .2s,transform .2s,box-shadow .2s;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+}
+.nav-cta-btn:hover{background:var(--ember);transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,51,0,.35);}
+
+/* Hamburger */
+.hamburger{
+  display:none;
+  flex-direction:column;gap:5px;
+  cursor:none;
+  background:none;border:none;padding:4px;
+}
+.hamburger span{
+  display:block;width:24px;height:1.5px;
+  background:var(--white);
+  transition:all .3s;
+}
+
+/* Mobile nav drawer */
+.mob-nav{
+  display:none;
+  position:fixed;inset:0;
+  background:var(--void);
+  z-index:4999;
+  padding:6rem 2rem 2rem;
+  flex-direction:column;
+  gap:2rem;
+  transform:translateX(100%);
+  transition:transform .4s cubic-bezier(.77,0,.175,1);
+}
+.mob-nav.open{transform:translateX(0);}
+.mob-nav a{
+  font-family:var(--font-d);
+  font-size:3.5rem;
+  letter-spacing:.06em;
+  color:var(--white);
+  text-decoration:none;
+  border-bottom:1px solid var(--border);
+  padding-bottom:1rem;
+  transition:color .2s;
+}
+.mob-nav a:hover{color:var(--fire);}
+.mob-nav .mob-wa{
+  background:var(--fire);
+  color:#fff;
+  text-align:center;
+  font-size:1rem;
+  font-weight:700;
+  padding:1rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin-top:auto;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:8rem 3rem 4rem;
+  position:relative;
+  overflow:hidden;
+}
+
+/* dot grid bg */
+.hero::after{
+  content:'';
+  position:absolute;inset:0;
+  background-image:radial-gradient(circle, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+}
+
+.hero-glow{
+  position:absolute;
+  top:-20%;right:-15%;
+  width:700px;height:700px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,51,0,.14) 0%, transparent 65%);
+  pointer-events:none;
+  animation:glow-pulse 4s ease-in-out infinite;
+}
+@keyframes glow-pulse{
+  0%,100%{opacity:.7;transform:scale(1);}
+  50%{opacity:1;transform:scale(1.08);}
+}
+
+.hero-eyebrow{
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--fire);
+  margin-bottom:1.5rem;
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  position:relative;z-index:1;
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity .6s ease, transform .6s ease;
+}
+.hero-eyebrow.in{opacity:1;transform:none;}
+.hero-eyebrow::before{
+  content:'';
+  width:36px;height:1px;
+  background:var(--fire);
+}
+
+.hero-title{
+  font-family:var(--font-d);
+  font-size:clamp(4.5rem,11.5vw,13rem);
+  line-height:.88;
+  letter-spacing:-.01em;
+  position:relative;z-index:1;
+  overflow:hidden;
+}
+
+.hero-line{
+  display:block;
+  overflow:hidden;
+}
+.hero-line-inner{
+  display:block;
+  transform:translateY(110%);
+  transition:transform .85s cubic-bezier(.16,1,.3,1);
+}
+.hero-line-inner.in{transform:translateY(0);}
+
+.hero-line:nth-child(1) .hero-line-inner{transition-delay:.05s;}
+.hero-line:nth-child(2) .hero-line-inner{transition-delay:.18s;}
+.hero-line:nth-child(3) .hero-line-inner{transition-delay:.32s;}
+
+.hero-l1{color:var(--white);}
+.hero-l2{
+  color:transparent;
+  -webkit-text-stroke:2px var(--white);
+  opacity:.22;
+}
+.hero-l3{
+  color:var(--fire);
+  display:inline-block;
+  position:relative;
+}
+.hero-l3::after{
+  content:'';
+  position:absolute;
+  bottom:4px;left:0;right:0;
+  height:6px;
+  background:var(--fire);
+  opacity:.35;
+  filter:blur(8px);
+}
+
+.hero-body{
+  max-width:480px;
+  font-size:clamp(.9rem,1.4vw,1.15rem);
+  color:var(--muted);
+  line-height:1.7;
+  margin-top:2.25rem;
+  position:relative;z-index:1;
+  opacity:0;transform:translateY(20px);
+  transition:opacity .6s ease .65s,transform .6s ease .65s;
+}
+.hero-body.in{opacity:1;transform:none;}
+.hero-body strong{color:var(--white);}
+
+.hero-acts{
+  display:flex;align-items:center;gap:2rem;
+  margin-top:2.75rem;
+  position:relative;z-index:1;
+  opacity:0;transform:translateY(20px);
+  transition:opacity .6s ease .8s,transform .6s ease .8s;
+}
+.hero-acts.in{opacity:1;transform:none;}
+
+.btn-fire{
+  background:var(--fire);
+  color:#fff;
+  padding:1rem 2.4rem;
+  font-size:.84rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:.5rem;
+  clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);
+  transition:all .25s;
+  position:relative;overflow:hidden;
+}
+.btn-fire::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.15) 50%,transparent 100%);
+  transform:translateX(-100%);
+  transition:transform .4s;
+}
+.btn-fire:hover::before{transform:translateX(100%);}
+.btn-fire:hover{transform:translateY(-3px);box-shadow:0 20px 60px rgba(255,51,0,.4);}
+
+.btn-ghost-link{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.84rem;
+  font-weight:500;
+  letter-spacing:.05em;
+  display:flex;align-items:center;gap:.4rem;
+  transition:color .2s;
+}
+.btn-ghost-link:hover{color:var(--white);}
+
+/* hero scroll hint */
+.hero-scroll-hint{
+  position:absolute;bottom:2.5rem;left:3rem;
+  display:flex;align-items:center;gap:.75rem;
+  font-size:.68rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);
+  z-index:1;
+}
+.scroll-bar{width:36px;height:1px;background:var(--border);position:relative;overflow:hidden;}
+.scroll-bar::after{
+  content:'';position:absolute;top:0;left:-100%;
+  width:100%;height:100%;background:var(--fire);
+  animation:bar-run 1.6s ease infinite;
+}
+@keyframes bar-run{to{left:100%;}}
+
+/* hero stat strip */
+.hero-stats{
+  position:absolute;
+  bottom:2.5rem;right:3rem;
+  display:flex;gap:3rem;
+  z-index:1;
+  opacity:0;transform:translateY(20px);
+  transition:opacity .6s ease 1s,transform .6s ease 1s;
+}
+.hero-stats.in{opacity:1;transform:none;}
+.hs-num{
+  font-family:var(--font-d);
+  font-size:2.8rem;line-height:1;
+  color:var(--white);
+}
+.hs-num span{color:var(--fire);}
+.hs-label{
+  font-size:.68rem;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.1em;
+  margin-top:3px;
+}
+
+/* ── MARQUEE ── */
+.marquee-wrap{
+  overflow:hidden;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+  padding:1.1rem 0;
+}
+.marquee-track{
+  display:flex;
+  width:max-content;
+  animation:scroll-left 28s linear infinite;
+}
+.marquee-track:hover{animation-play-state:paused;}
+.marquee-chunk{
+  display:flex;align-items:center;
+  gap:2.5rem;
+  padding:0 2.5rem;
+  white-space:nowrap;
+}
+.mq-word{
+  font-family:var(--font-d);
+  font-size:1.3rem;
+  letter-spacing:.1em;
+  color:var(--muted);
+  transition:color .2s;
+}
+.mq-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--fire);flex-shrink:0;
+}
+@keyframes scroll-left{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+
+/* ── COMMON SECTION STYLES ── */
+.sec{padding:7rem 3rem;}
+.sec-label{
+  font-size:.7rem;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--fire);
+  display:flex;align-items:center;gap:.7rem;
+  margin-bottom:1.1rem;
+}
+.sec-label::before{content:'';width:28px;height:1px;background:var(--fire);}
+.sec-h{
+  font-family:var(--font-d);
+  font-size:clamp(3rem,6vw,6.5rem);
+  line-height:.9;
+  color:var(--white);
+}
+.sec-sub{
+  font-size:.95rem;color:var(--muted);
+  line-height:1.75;
+  max-width:500px;
+  margin-top:.85rem;
+}
+
+/* reveal */
+.rv{
+  opacity:0;transform:translateY(36px);
+  transition:opacity .75s ease,transform .75s ease;
+}
+.rv.in{opacity:1;transform:none;}
+.rv:nth-child(2){transition-delay:.1s;}
+.rv:nth-child(3){transition-delay:.2s;}
+.rv:nth-child(4){transition-delay:.3s;}
+.rv:nth-child(5){transition-delay:.4s;}
+.rv:nth-child(6){transition-delay:.5s;}
+
+/* ── SERVICES ── */
+.services-sec{background:var(--surface);}
+.svc-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  margin-top:4rem;
+}
+.svc-card{
+  background:var(--surface);
+  padding:3.5rem 3rem;
+  position:relative;
+  overflow:hidden;
+  transition:background .3s;
+}
+.svc-card:hover{background:var(--surface2);}
+.svc-card::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:3px;
+  background:var(--fire);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .45s cubic-bezier(.16,1,.3,1);
+}
+.svc-card:hover::after{transform:scaleX(1);}
+.svc-num{
+  font-family:var(--font-d);
+  font-size:6rem;
+  color:var(--border);
+  line-height:1;
+  margin-bottom:1.5rem;
+  transition:color .3s;
+  letter-spacing:-.02em;
+}
+.svc-card:hover .svc-num{color:var(--fire);}
+.svc-name{
+  font-family:var(--font-d);
+  font-size:3.2rem;
+  line-height:.95;
+  color:var(--white);
+  margin-bottom:1rem;
+  letter-spacing:.01em;
+}
+.svc-desc{
+  font-size:.9rem;color:var(--muted);line-height:1.75;
+  max-width:420px;
+  margin-bottom:1.75rem;
+}
+.svc-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem;}
+.svc-tag{
+  font-size:.68rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);
+  border:1px solid var(--border);
+  padding:.3rem .8rem;
+  transition:all .25s;
+}
+.svc-card:hover .svc-tag{border-color:rgba(255,51,0,.4);color:var(--fire);}
+.svc-arrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.78rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);
+  transition:color .25s,gap .25s;
+}
+.svc-card:hover .svc-arrow{color:var(--fire);gap:.75rem;}
+.svc-price-note{
+  position:absolute;top:3rem;right:3rem;
+  font-size:.72rem;font-weight:500;
+  color:var(--muted);
+  text-align:right;
+}
+.svc-price-note strong{
+  display:block;
+  font-family:var(--font-d);
+  font-size:2rem;
+  color:var(--white);
+  line-height:1;
+}
+
+/* ── NUMBERS BAR ── */
+.numbers-bar{
+  background:var(--void);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.nb-inner{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  divide:var(--border);
+}
+.nb-item{
+  padding:3rem;
+  border-right:1px solid var(--border);
+  position:relative;
+  overflow:hidden;
+}
+.nb-item::before{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,51,0,.07),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.nb-item:hover::before{opacity:1;}
+.nb-item:last-child{border-right:none;}
+.nb-num{
+  font-family:var(--font-d);
+  font-size:4.5rem;
+  line-height:1;
+  color:var(--white);
+  margin-bottom:.3rem;
+}
+.nb-num span{color:var(--fire);}
+.nb-label{font-size:.78rem;color:var(--muted);line-height:1.5;}
+.nb-desc{font-size:.72rem;color:var(--border);margin-top:.2rem;}
+
+/* ── PACKAGES ── */
+.packages-sec{background:var(--surface);}
+.pkg-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  margin-top:4rem;
+}
+.pkg-card{
+  background:var(--surface);
+  padding:2.75rem 2rem;
+  display:flex;flex-direction:column;
+  transition:background .3s;
+  position:relative;
+  overflow:hidden;
+}
+.pkg-card:not(.pkg-hot):hover{background:var(--surface2);}
+.pkg-hot{background:var(--fire);}
+
+.pkg-badge{
+  font-size:.65rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;
+  padding:.28rem .75rem;
+  border:1px solid;
+  display:inline-block;align-self:flex-start;
+  margin-bottom:1.5rem;
+}
+.pkg-card:not(.pkg-hot) .pkg-badge{color:var(--muted);border-color:var(--border);}
+.pkg-hot .pkg-badge{color:#fff;border-color:rgba(255,255,255,.4);}
+
+.pkg-name{
+  font-family:var(--font-d);
+  font-size:2.6rem;line-height:1;
+  color:var(--white);
+  margin-bottom:.4rem;
+}
+.pkg-hot .pkg-name{color:#fff;}
+.pkg-tagline{font-size:.8rem;color:var(--muted);margin-bottom:1.5rem;}
+.pkg-hot .pkg-tagline{color:rgba(255,255,255,.7);}
+
+.pkg-price{
+  font-family:var(--font-d);
+  font-size:3.5rem;line-height:1;
+  color:var(--white);
+}
+.pkg-hot .pkg-price{color:#fff;}
+.pkg-period{font-size:.78rem;color:var(--muted);}
+.pkg-hot .pkg-period{color:rgba(255,255,255,.65);}
+.pkg-mkt{
+  font-size:.7rem;
+  color:var(--border);
+  text-decoration:line-through;
+  margin:.4rem 0 1.5rem;
+}
+.pkg-hot .pkg-mkt{color:rgba(255,255,255,.3);}
+.pkg-line{height:1px;background:var(--border);margin:0 0 1.5rem;}
+.pkg-hot .pkg-line{background:rgba(255,255,255,.2);}
+
+.pkg-feat{
+  display:flex;gap:.6rem;align-items:flex-start;
+  font-size:.8rem;color:var(--muted);
+  margin-bottom:.65rem;line-height:1.45;
+}
+.pkg-hot .pkg-feat{color:rgba(255,255,255,.82);}
+.pkg-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--fire);flex-shrink:0;
+  margin-top:5px;
+}
+.pkg-hot .pkg-dot{background:#fff;}
+
+.pkg-btn-wrap{margin-top:auto;padding-top:2rem;}
+.pkg-btn-link{
+  display:block;text-align:center;
+  padding:.85rem;
+  font-size:.75rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;
+  transition:all .25s;
+}
+.pkg-card:not(.pkg-hot) .pkg-btn-link{
+  border:1px solid var(--border);color:var(--muted);
+}
+.pkg-card:not(.pkg-hot):hover .pkg-btn-link{
+  border-color:var(--fire);color:var(--fire);
+}
+.pkg-hot .pkg-btn-link{background:#fff;color:var(--fire);}
+.pkg-hot .pkg-btn-link:hover{background:var(--void);color:var(--white);}
+
+.pkg-note{
+  font-size:.75rem;color:var(--muted);
+  margin-top:1.5rem;text-align:center;
+  line-height:1.6;
+}
+
+/* Add-ons */
+.addons-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  margin-top:1px;
+}
+.ao-item{
+  background:var(--surface2);
+  padding:1.25rem 1.5rem;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:1rem;
+  transition:background .25s;
+}
+.ao-item:hover{background:var(--surface);}
+.ao-name{font-size:.82rem;font-weight:500;color:var(--white);}
+.ao-price{font-size:.8rem;color:var(--fire);font-weight:600;white-space:nowrap;}
+
+/* ── WHY US ── */
+.why-sec{background:var(--void);}
+.why-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5rem;
+  margin-top:4rem;
+  align-items:start;
+}
+.why-left{}
+.why-text{font-size:.95rem;color:var(--muted);line-height:1.8;margin:1.5rem 0 2.5rem;}
+.why-metrics{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2.5rem;
+}
+.wm-num{
+  font-family:var(--font-d);
+  font-size:3.5rem;
+  color:var(--fire);line-height:1;
+  margin-bottom:.2rem;
+}
+.wm-label{font-size:.78rem;color:var(--muted);line-height:1.5;}
+
+.why-right{}
+.why-feat{
+  display:flex;gap:1.25rem;
+  padding:1.5rem 0;
+  border-top:1px solid var(--border);
+}
+.why-feat:last-child{border-bottom:1px solid var(--border);}
+.wf-icon{
+  font-size:1.4rem;
+  width:44px;height:44px;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  transition:all .3s;
+}
+.why-feat:hover .wf-icon{border-color:var(--fire);background:rgba(255,51,0,.1);}
+.wf-title{font-size:.9rem;font-weight:600;color:var(--white);margin-bottom:.35rem;}
+.wf-desc{font-size:.8rem;color:var(--muted);line-height:1.65;}
+
+/* ── PROCESS ── */
+.process-sec{background:var(--surface);}
+.process-strip{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);
+  margin-top:4rem;
+}
+.ps-step{
+  background:var(--surface);
+  padding:2.75rem 2rem;
+  position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.ps-step:hover{background:var(--surface2);}
+.ps-step::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--fire);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .45s cubic-bezier(.16,1,.3,1);
+}
+.ps-step:hover::after{transform:scaleX(1);}
+.ps-num{
+  font-family:var(--font-d);
+  font-size:5rem;color:var(--border);
+  line-height:1;margin-bottom:1rem;
+  transition:color .3s;
+}
+.ps-step:hover .ps-num{color:var(--fire);}
+.ps-title{font-size:.9rem;font-weight:600;color:var(--white);margin-bottom:.6rem;}
+.ps-desc{font-size:.78rem;color:var(--muted);line-height:1.65;}
+
+/* ── INDUSTRIES ── */
+.ind-sec{background:var(--void);}
+.ind-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);margin-top:4rem;
+}
+.ind-card{
+  background:var(--surface);
+  padding:2rem 2.5rem;
+  display:flex;align-items:center;gap:1.5rem;
+  transition:background .3s;
+  position:relative;overflow:hidden;
+}
+.ind-card::after{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:3px;background:var(--fire);
+  transform:scaleY(0);transform-origin:bottom;
+  transition:transform .35s cubic-bezier(.16,1,.3,1);
+}
+.ind-card:hover{background:var(--surface2);}
+.ind-card:hover::after{transform:scaleY(1);}
+.ind-icon{
+  font-size:1.8rem;
+  width:54px;height:54px;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  transition:all .3s;
+}
+.ind-card:hover .ind-icon{border-color:var(--fire);background:rgba(255,51,0,.1);}
+.ind-name{font-size:.9rem;font-weight:600;color:var(--white);margin-bottom:.25rem;}
+.ind-sub{font-size:.75rem;color:var(--muted);line-height:1.5;}
+
+/* ── CTA — THE BOLD RISK: FULL ORANGE INVERSION ── */
+.cta-sec{
+  background:var(--fire);
+  min-height:80vh;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+  padding:6rem 3rem;
+  position:relative;overflow:hidden;
+}
+/* subtle noise on orange */
+.cta-sec::before{
+  content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+  opacity:.04;pointer-events:none;
+  mix-blend-mode:multiply;
+}
+.cta-sec .sec-label{color:rgba(0,0,0,.5);}
+.cta-sec .sec-label::before{background:rgba(0,0,0,.3);}
+.cta-inner{position:relative;z-index:1;}
+.cta-h{
+  font-family:var(--font-d);
+  font-size:clamp(4rem,10vw,10rem);
+  line-height:.88;
+  color:var(--void);
+  margin:1.5rem 0 1.25rem;
+}
+.cta-h em{
+  font-style:normal;
+  color:#fff;
+  -webkit-text-stroke:0;
+}
+.cta-sub{
+  font-size:1.05rem;
+  color:rgba(0,0,0,.55);
+  margin-bottom:2.75rem;
+  line-height:1.65;
+}
+.cta-btns{
+  display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:1.25rem;
+}
+.btn-dark{
+  background:var(--void);
+  color:var(--white);
+  padding:1rem 2.4rem;
+  font-size:.84rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:.5rem;
+  clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);
+  transition:all .25s;
+}
+.btn-dark:hover{transform:translateY(-3px);box-shadow:0 20px 60px rgba(0,0,0,.35);}
+.btn-outline-dark{
+  background:transparent;
+  color:var(--void);
+  border:2px solid var(--void);
+  padding:1rem 2.4rem;
+  font-size:.84rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:.5rem;
+  transition:all .25s;
+}
+.btn-outline-dark:hover{background:var(--void);color:var(--white);}
+.cta-note{
+  font-size:.78rem;
+  color:rgba(0,0,0,.45);
+  margin-top:1.5rem;
+}
+.cta-note strong{color:var(--void);}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  padding:4.5rem 3rem 2rem;
+}
+.ft-top{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:4rem;
+  padding-bottom:3.5rem;
+  border-bottom:1px solid var(--border);
+}
+.ft-logo{
+  font-family:var(--font-d);
+  font-size:2.75rem;letter-spacing:.1em;
+  color:var(--white);
+  display:block;margin-bottom:1rem;
+  text-decoration:none;
+}
+.ft-logo span{color:var(--fire);}
+.ft-tagline{font-size:.85rem;color:var(--muted);line-height:1.65;max-width:250px;}
+.ft-col-h{
+  font-size:.68rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:1.25rem;
+}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:.75rem;}
+.ft-links a{
+  color:var(--muted);text-decoration:none;
+  font-size:.85rem;transition:color .2s;
+}
+.ft-links a:hover{color:var(--white);}
+.ft-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:2rem;flex-wrap:wrap;gap:1rem;
+}
+.ft-copy{font-size:.75rem;color:var(--muted);}
+.ft-soc{display:flex;gap:.75rem;}
+.ft-soc-a{
+  width:34px;height:34px;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);text-decoration:none;font-size:.85rem;
+  transition:all .2s;
+}
+.ft-soc-a:hover{border-color:var(--fire);color:var(--fire);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .pkg-grid{grid-template-columns:1fr 1fr;}
+  .nb-inner{grid-template-columns:1fr 1fr;}
+  .nb-item:nth-child(2){border-right:none;}
+  .nb-item:nth-child(3){border-top:1px solid var(--border);}
+  .nb-item:nth-child(4){border-top:1px solid var(--border);}
+  .process-strip{grid-template-columns:repeat(3,1fr);}
+  .ft-top{grid-template-columns:1fr 1fr;gap:2.5rem;}
+}
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links,.nav-cta-btn{display:none;}
+  .hamburger{display:flex;}
+  .mob-nav{display:flex;}
+  .hero{padding:7rem 1.5rem 4rem;}
+  .sec{padding:5rem 1.5rem;}
+  .svc-grid{grid-template-columns:1fr;}
+  .pkg-grid{grid-template-columns:1fr;}
+  .addons-row{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr;gap:3rem;}
+  .process-strip{grid-template-columns:1fr 1fr;}
+  .ind-grid{grid-template-columns:1fr 1fr;}
+  .ft-top{grid-template-columns:1fr 1fr;gap:2rem;}
+  .hero-stats{position:static;margin-top:2.5rem;}
+  .hero-scroll-hint{display:none;}
+  .nb-inner{grid-template-columns:1fr 1fr;}
+  .svc-price-note{position:static;margin-top:1.5rem;text-align:left;}
+}
+@media(max-width:480px){
+  .hero-title{font-size:clamp(3.5rem,18vw,7rem);}
+  .process-strip{grid-template-columns:1fr;}
+  .ind-grid{grid-template-columns:1fr;}
+  .why-metrics{grid-template-columns:1fr 1fr;}
+  .ft-top{grid-template-columns:1fr;}
+  .cta-btns{flex-direction:column;}
+  .hero-stats{flex-wrap:wrap;gap:1.5rem 2rem;}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;}
+}
+</style>
+</head>
+<body>
+
+<!-- Floating WhatsApp -->
+<a class="wa-float" href="https://wa.me/60123456789?text=Hi%20Ledak%20Media!%20I%20want%20more%20customers%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Cursor -->
+<div id="cur" aria-hidden="true"></div>
+<div id="cur-ring" aria-hidden="true"></div>
+
+<!-- ── NAV ── -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <a href="#home" class="nav-logo">LEDAK<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">Process</a></li>
+  </ul>
+  <a href="https://wa.me/60123456789?text=Hi!%20I%20want%20to%20grow%20my%20business." target="_blank" class="nav-cta-btn">
+    Free Strategy Call →
+  </a>
+  <button class="hamburger" id="ham" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile nav -->
+<div class="mob-nav" id="mob-nav" aria-label="Mobile navigation">
+  <a href="#services" class="mob-link">Services</a>
+  <a href="#packages" class="mob-link">Packages</a>
+  <a href="#why" class="mob-link">Why Us</a>
+  <a href="#process" class="mob-link">Process</a>
+  <a href="https://wa.me/60123456789" target="_blank" class="mob-link mob-wa">WhatsApp Us Now →</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home" aria-label="Hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="hero-eyebrow" id="hero-eyebrow">Digital Marketing Malaysia</div>
+
+  <h1 class="hero-title" aria-label="We make Malaysian businesses explode with growth">
+    <span class="hero-line hero-l1">
+      <span class="hero-line-inner">WE MAKE</span>
+    </span>
+    <span class="hero-line hero-l2" aria-hidden="true">
+      <span class="hero-line-inner">BUSINESSES</span>
+    </span>
+    <span class="hero-line hero-l3">
+      <span class="hero-line-inner" id="scramble-target">EXPLODE.</span>
+    </span>
+  </h1>
+
+  <p class="hero-body" id="hero-body">
+    <strong>Meta Ads + Professional Websites</strong> for Malaysian businesses ready to get more customers — not more excuses. 40% cheaper than KL agencies. Results you can measure.
+  </p>
+
+  <div class="hero-acts" id="hero-acts">
+    <a href="https://wa.me/60123456789?text=Hi%20Ledak%20Media!%20I%20want%20more%20customers%20for%20my%20business." target="_blank" class="btn-fire">
+      Start Growing <span aria-hidden="true">→</span>
+    </a>
+    <a href="#packages" class="btn-ghost-link">See Packages <span aria-hidden="true">↓</span></a>
+  </div>
+
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <div class="scroll-bar"></div>
+    Scroll
+  </div>
+
+  <div class="hero-stats" id="hero-stats" aria-label="Key stats">
+    <div>
+      <div class="hs-num">40<span>%</span></div>
+      <div class="hs-label">Below agency rates</div>
+    </div>
+    <div>
+      <div class="hs-num">3<span>×</span></div>
+      <div class="hs-label">Avg lead increase</div>
+    </div>
+    <div>
+      <div class="hs-num">14<span>d</span></div>
+      <div class="hs-label">Website live</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-chunk">
+      <span class="mq-word">Meta Ads</span><span class="mq-dot"></span>
+      <span class="mq-word">Facebook Campaigns</span><span class="mq-dot"></span>
+      <span class="mq-word">Instagram Ads</span><span class="mq-dot"></span>
+      <span class="mq-word">Website Design</span><span class="mq-dot"></span>
+      <span class="mq-word">Lead Generation</span><span class="mq-dot"></span>
+      <span class="mq-word">WhatsApp Marketing</span><span class="mq-dot"></span>
+      <span class="mq-word">Malaysia SME</span><span class="mq-dot"></span>
+      <span class="mq-word">More Customers</span><span class="mq-dot"></span>
+    </div>
+    <div class="marquee-chunk" aria-hidden="true">
+      <span class="mq-word">Meta Ads</span><span class="mq-dot"></span>
+      <span class="mq-word">Facebook Campaigns</span><span class="mq-dot"></span>
+      <span class="mq-word">Instagram Ads</span><span class="mq-dot"></span>
+      <span class="mq-word">Website Design</span><span class="mq-dot"></span>
+      <span class="mq-word">Lead Generation</span><span class="mq-dot"></span>
+      <span class="mq-word">WhatsApp Marketing</span><span class="mq-dot"></span>
+      <span class="mq-word">Malaysia SME</span><span class="mq-dot"></span>
+      <span class="mq-word">More Customers</span><span class="mq-dot"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ── SERVICES ── -->
+<section class="sec services-sec" id="services" aria-label="Services">
+  <div class="sec-label">What We Do</div>
+  <h2 class="sec-h">TWO SERVICES.<br>ONE GOAL.</h2>
+
+  <div class="svc-grid">
+    <!-- Meta Ads -->
+    <article class="svc-card rv">
+      <div class="svc-num" aria-hidden="true">01</div>
+      <h3 class="svc-name">META ADS</h3>
+      <p class="svc-desc">We run Facebook and Instagram campaigns that put your business in front of the exact Malaysians who buy what you sell. No boosted posts. No wasted ringgit. Proper ad strategy.</p>
+      <div class="svc-tags" aria-label="Features">
+        <span class="svc-tag">Facebook Ads</span>
+        <span class="svc-tag">Instagram Ads</span>
+        <span class="svc-tag">Click-to-WhatsApp</span>
+        <span class="svc-tag">Retargeting</span>
+        <span class="svc-tag">Lookalike Audiences</span>
+        <span class="svc-tag">A/B Testing</span>
+      </div>
+      <span class="svc-arrow">Get more leads <span aria-hidden="true">→</span></span>
+      <div class="svc-price-note">From<strong>RM 800<small>/mo</small></strong></div>
+    </article>
+
+    <!-- Website Design -->
+    <article class="svc-card rv">
+      <div class="svc-num" aria-hidden="true">02</div>
+      <h3 class="svc-name">WEBSITE DESIGN</h3>
+      <p class="svc-desc">A website that looks sharp and actually converts visitors into paying customers. Mobile-first, fast-loading, with WhatsApp integration and SEO setup. Your 24/7 sales machine.</p>
+      <div class="svc-tags" aria-label="Features">
+        <span class="svc-tag">Mobile-First</span>
+        <span class="svc-tag">WordPress</span>
+        <span class="svc-tag">SEO Setup</span>
+        <span class="svc-tag">WhatsApp Button</span>
+        <span class="svc-tag">Google Maps</span>
+        <span class="svc-tag">Contact Forms</span>
+      </div>
+      <span class="svc-arrow">Get a website <span aria-hidden="true">→</span></span>
+      <div class="svc-price-note">From<strong>RM 1,500<small> once</small></strong></div>
+    </article>
+  </div>
+</section>
+
+<!-- ── NUMBERS BAR ── -->
+<div class="numbers-bar" aria-label="Key figures">
+  <div class="nb-inner">
+    <div class="nb-item rv">
+      <div class="nb-num">40<span>%</span></div>
+      <div class="nb-label">Cheaper than established KL agencies</div>
+    </div>
+    <div class="nb-item rv">
+      <div class="nb-num">72<span>h</span></div>
+      <div class="nb-label">Ads go live after you sign</div>
+    </div>
+    <div class="nb-item rv">
+      <div class="nb-num">14<span>d</span></div>
+      <div class="nb-label">Website delivered and live</div>
+    </div>
+    <div class="nb-item rv">
+      <div class="nb-num">3<span>×</span></div>
+      <div class="nb-label">Average lead increase for clients</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PACKAGES ── -->
+<section class="sec packages-sec" id="packages" aria-label="Pricing packages">
+  <div class="sec-label">Pricing</div>
+  <h2 class="sec-h">PACKAGES BUILT<br>FOR MALAYSIA.</h2>
+  <p class="sec-sub">40–50% below KL agency rates. All packages exclude ad spend — that goes direct to Meta. Minimum 3-month contract for ads.</p>
+
+  <div class="pkg-grid" role="list">
+    <!-- BOOST -->
+    <article class="pkg-card rv" role="listitem">
+      <div class="pkg-badge">Ads Only</div>
+      <h3 class="pkg-name">BOOST</h3>
+      <p class="pkg-tagline">Get leads fast — ads management only</p>
+      <div class="pkg-price">RM 800</div>
+      <div class="pkg-period">per month</div>
+      <div class="pkg-mkt">Market rate: RM 1,500–2,500/mo</div>
+      <div class="pkg-line"></div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>Facebook + Instagram ads setup</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>2 ad creatives per month</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>Audience targeting + setup</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>Click-to-WhatsApp campaign</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>Monthly performance report</div>
+      <div class="pkg-btn-wrap">
+        <a href="https://wa.me/60123456789?text=Hi!%20I%27m%20interested%20in%20the%20Boost%20package." target="_blank" class="pkg-btn-link">Get Started →</a>
+      </div>
+    </article>
+
+    <!-- LAUNCH -->
+    <article class="pkg-card rv" role="listitem">
+      <div class="pkg-badge">Website Only</div>
+      <h3 class="pkg-name">LAUNCH</h3>
+      <p class="pkg-tagline">Look professional — website only</p>
+      <div class="pkg-price">RM 1,500</div>
+      <div class="pkg-period">one-time fee</div>
+      <div class="pkg-mkt">Market rate: RM 2,500–5,000</div>
+      <div class="pkg-line"></div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>Up to 5 professional pages</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>Mobile-friendly responsive design</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>WhatsApp button + contact form</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>Basic on-page SEO + Google Maps</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>1 month free edits after launch</div>
+      <div class="pkg-btn-wrap">
+        <a href="https://wa.me/60123456789?text=Hi!%20I%27m%20interested%20in%20the%20Launch%20package." target="_blank" class="pkg-btn-link">Get Started →</a>
+      </div>
+    </article>
+
+    <!-- GROWTH — FEATURED -->
+    <article class="pkg-card pkg-hot rv" role="listitem" aria-label="Most popular package">
+      <div class="pkg-badge">⭐ Most Popular</div>
+      <h3 class="pkg-name">GROWTH</h3>
+      <p class="pkg-tagline">Website + Ads — the full stack</p>
+      <div class="pkg-price">RM 1,800</div>
+      <div class="pkg-period">per month</div>
+      <div class="pkg-mkt">Market rate: RM 3,500–6,000/mo</div>
+      <div class="pkg-line"></div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>5-page website built in month 1</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>Meta ads management included</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>3 ad creatives per month</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>WhatsApp + retargeting setup</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>Bi-weekly strategy check-in</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>Monthly analytics report</div>
+      <div class="pkg-btn-wrap">
+        <a href="https://wa.me/60123456789?text=Hi!%20I%27m%20interested%20in%20the%20Growth%20package." target="_blank" class="pkg-btn-link">Get Started →</a>
+      </div>
+    </article>
+
+    <!-- SCALE -->
+    <article class="pkg-card rv" role="listitem">
+      <div class="pkg-badge">Full Scale</div>
+      <h3 class="pkg-name">SCALE</h3>
+      <p class="pkg-tagline">Aggressive growth, full support</p>
+      <div class="pkg-price">RM 3,500</div>
+      <div class="pkg-period">per month</div>
+      <div class="pkg-mkt">Market rate: RM 5,000–8,000/mo</div>
+      <div class="pkg-line"></div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>Everything in Growth</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>Up to 6 ad creatives/month</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>A/B ad split testing</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>Lookalike audience targeting</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>Competitor ad monitoring</div>
+      <div class="pkg-feat"><span class="pkg-dot"></span>Weekly strategy call</div>
+      <div class="pkg-btn-wrap">
+        <a href="https://wa.me/60123456789?text=Hi!%20I%27m%20interested%20in%20the%20Scale%20package." target="_blank" class="pkg-btn-link">Get Started →</a>
+      </div>
+    </article>
+  </div>
+
+  <!-- Add-ons -->
+  <div class="addons-row" aria-label="Add-on services">
+    <div class="ao-item rv"><span class="ao-name">+ Extra ad creative</span><span class="ao-price">RM 150 each</span></div>
+    <div class="ao-item rv"><span class="ao-name">+ Extra website page</span><span class="ao-price">RM 200 each</span></div>
+    <div class="ao-item rv"><span class="ao-name">+ 8 social media posts/mo</span><span class="ao-price">RM 500/mo</span></div>
+    <div class="ao-item rv"><span class="ao-name">+ WhatsApp broadcast setup</span><span class="ao-price">RM 300/mo</span></div>
+    <div class="ao-item rv"><span class="ao-name">+ E-commerce website</span><span class="ao-price">RM 3,500 once</span></div>
+    <div class="ao-item rv"><span class="ao-name">+ Google Business setup</span><span class="ao-price">RM 500 once</span></div>
+  </div>
+
+  <p class="pkg-note">Ad spend budget is paid directly to Meta by you — not included in our fees. We recommend minimum RM 500–1,000/month.</p>
+</section>
+
+<!-- ── WHY US ── -->
+<section class="sec why-sec" id="why" aria-label="Why choose Ledak Media">
+  <div class="why-grid">
+    <div class="why-left rv">
+      <div class="sec-label">Why Us</div>
+      <h2 class="sec-h">WE WORK<br>DIFFERENTLY.</h2>
+      <p class="why-text">Big KL agencies charge big retainers and hand you to a junior who'll send monthly PDFs full of graphs that mean nothing. We're lean, fast, and obsessed with your actual results — not how pretty our reports look.</p>
+      <div class="why-metrics">
+        <div>
+          <div class="wm-num">40%</div>
+          <div class="wm-label">Cheaper than established agencies — same quality, lower overhead</div>
+        </div>
+        <div>
+          <div class="wm-num">72h</div>
+          <div class="wm-label">Ads can be live within 72 hours of signing</div>
+        </div>
+        <div>
+          <div class="wm-num">3×</div>
+          <div class="wm-label">Average lead increase clients see in 90 days</div>
+        </div>
+        <div>
+          <div class="wm-num">1</div>
+          <div class="wm-label">Single point of contact — always us, never a stranger</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-right rv">
+      <div class="why-feat">
+        <div class="wf-icon" aria-hidden="true">💬</div>
+        <div>
+          <div class="wf-title">WhatsApp-First Communication</div>
+          <div class="wf-desc">No email chains. No waiting 3 business days. You WhatsApp us, we reply fast. That's how Malaysian business runs.</div>
+        </div>
+      </div>
+      <div class="why-feat">
+        <div class="wf-icon" aria-hidden="true">🇲🇾</div>
+        <div>
+          <div class="wf-title">We Understand Malaysia</div>
+          <div class="wf-desc">Hari Raya campaigns, Merdeka promos, local audience behaviour — we know how Malaysians buy. No guesswork, no generic Western playbooks.</div>
+        </div>
+      </div>
+      <div class="why-feat">
+        <div class="wf-icon" aria-hidden="true">📊</div>
+        <div>
+          <div class="wf-title">Simple Reports. Real Numbers.</div>
+          <div class="wf-desc">Monthly reports in plain BM/English. Leads generated, cost per lead, website visits. No jargon. No fluff. Just what matters.</div>
+        </div>
+      </div>
+      <div class="why-feat">
+        <div class="wf-icon" aria-hidden="true">🔒</div>
+        <div>
+          <div class="wf-title">No Long-Term Lock-Ins</div>
+          <div class="wf-desc">3-month minimum to see real results. After that — 30-day notice to cancel. We earn your business every single month.</div>
+        </div>
+      </div>
+      <div class="why-feat">
+        <div class="wf-icon" aria-hidden="true">⚡</div>
+        <div>
+          <div class="wf-title">Startup Speed. Agency Quality.</div>
+          <div class="wf-desc">Website in 14 days. Ads live in 72 hours. We move at the speed your business needs — not the speed of a 50-person agency with 12 approval layers.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section class="sec process-sec" id="process" aria-label="How it works">
+  <div class="sec-label">How It Works</div>
+  <h2 class="sec-h">ZERO TO CUSTOMERS<br>IN 5 STEPS.</h2>
+
+  <div class="process-strip" role="list">
+    <div class="ps-step rv" role="listitem">
+      <div class="ps-num" aria-hidden="true">01</div>
+      <h3 class="ps-title">Free Discovery Call</h3>
+      <p class="ps-desc">20-min WhatsApp or Zoom. We learn your business, goals, and target customers. Zero cost, zero obligation.</p>
+    </div>
+    <div class="ps-step rv" role="listitem">
+      <div class="ps-num" aria-hidden="true">02</div>
+      <h3 class="ps-title">Custom Strategy</h3>
+      <p class="ps-desc">We build a plan specific to your niche and audience. Clear proposal delivered within 24 hours of the call.</p>
+    </div>
+    <div class="ps-step rv" role="listitem">
+      <div class="ps-num" aria-hidden="true">03</div>
+      <h3 class="ps-title">We Build & Launch</h3>
+      <p class="ps-desc">Website live in 14 days. Ads running in 72 hours. You approve everything before it goes live — no surprises.</p>
+    </div>
+    <div class="ps-step rv" role="listitem">
+      <div class="ps-num" aria-hidden="true">04</div>
+      <h3 class="ps-title">Optimise & Scale</h3>
+      <p class="ps-desc">Weekly monitoring, monthly reporting. We cut what doesn't work and pour fuel into what does.</p>
+    </div>
+    <div class="ps-step rv" role="listitem">
+      <div class="ps-num" aria-hidden="true">05</div>
+      <h3 class="ps-title">You Get Customers</h3>
+      <p class="ps-desc">More leads, more bookings, more sales. That's the only number that actually matters to us.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── INDUSTRIES ── -->
+<section class="sec ind-sec" id="industries" aria-label="Industries we serve">
+  <div class="sec-label">Who We Help</div>
+  <h2 class="sec-h">YOUR INDUSTRY.<br>OUR SPECIALTY.</h2>
+  <p class="sec-sub">We focus on Malaysian SMEs that have real customers to win — not just brand awareness to chase.</p>
+
+  <div class="ind-grid">
+    <article class="ind-card rv">
+      <div class="ind-icon" aria-hidden="true">🍽️</div>
+      <div>
+        <div class="ind-name">F&B — Cafes &amp; Restaurants</div>
+        <div class="ind-sub">Fill tables, drive delivery orders, build loyal repeat customers</div>
+      </div>
+    </article>
+    <article class="ind-card rv">
+      <div class="ind-icon" aria-hidden="true">🏥</div>
+      <div>
+        <div class="ind-name">Clinics &amp; Dental</div>
+        <div class="ind-sub">New patient bookings via WhatsApp-optimised campaigns</div>
+      </div>
+    </article>
+    <article class="ind-card rv">
+      <div class="ind-icon" aria-hidden="true">✂️</div>
+      <div>
+        <div class="ind-name">Salons &amp; Beauty</div>
+        <div class="ind-sub">Before/after ads that turn scrollers into booked appointments</div>
+      </div>
+    </article>
+    <article class="ind-card rv">
+      <div class="ind-icon" aria-hidden="true">📚</div>
+      <div>
+        <div class="ind-name">Tuition &amp; Education</div>
+        <div class="ind-sub">Reach parents on Facebook with enrolment-focused campaigns</div>
+      </div>
+    </article>
+    <article class="ind-card rv">
+      <div class="ind-icon" aria-hidden="true">🏠</div>
+      <div>
+        <div class="ind-name">Home Services</div>
+        <div class="ind-sub">Plumbing, aircon, cleaning — get local jobs near you daily</div>
+      </div>
+    </article>
+    <article class="ind-card rv">
+      <div class="ind-icon" aria-hidden="true">👗</div>
+      <div>
+        <div class="ind-name">Retail &amp; Boutique</div>
+        <div class="ind-sub">Catalogue ads + e-commerce sites that drive real sales</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ── CTA ── THE BOLD ORANGE INVERSION -->
+<section class="cta-sec" aria-label="Call to action">
+  <div class="cta-inner rv">
+    <div class="sec-label" style="justify-content:center;margin-bottom:1.5rem;">Ready to grow?</div>
+    <h2 class="cta-h">
+      MAKE YOUR BUSINESS<br><em>BOOM.</em>
+    </h2>
+    <p class="cta-sub">Free 20-minute strategy call. No pressure, no jargon, no wasted time.<br>We'll tell you exactly what your business needs — and what it doesn't.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/60123456789?text=Hi%20Ledak%20Media!%20I%20want%20to%20grow%20my%20business.%20Can%20we%20have%20a%20free%20strategy%20call%3F" target="_blank" rel="noopener" class="btn-dark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Us Now
+      </a>
+      <a href="mailto:hello@ledakmedia.com" class="btn-outline-dark">Email Us Instead</a>
+    </div>
+    <p class="cta-note"><strong>Response time:</strong> Usually within 1 hour during business hours (9am–6pm, Mon–Sat).</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer role="contentinfo">
+  <div class="ft-top">
+    <div>
+      <a href="#home" class="ft-logo">LEDAK<span>.</span></a>
+      <p class="ft-tagline">We grow Malaysian businesses online through Meta Ads and professional websites. Results-first, no excuses, no lock-ins.</p>
+    </div>
+    <div>
+      <div class="ft-col-h">Services</div>
+      <ul class="ft-links">
+        <li><a href="#services">Meta Ads Management</a></li>
+        <li><a href="#services">Website Design</a></li>
+        <li><a href="#packages">Growth Bundle</a></li>
+        <li><a href="#packages">Scale Package</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-h">Company</div>
+      <ul class="ft-links">
+        <li><a href="#why">Why Ledak</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#industries">Industries</a></li>
+        <li><a href="#packages">Pricing</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-h">Contact</div>
+      <ul class="ft-links">
+        <li><a href="https://wa.me/60123456789" target="_blank">WhatsApp</a></li>
+        <li><a href="mailto:hello@ledakmedia.com">hello@ledakmedia.com</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ft-bottom">
+    <p class="ft-copy">© 2026 Ledak Media. SSM Registered. All rights reserved.</p>
+    <div class="ft-soc" aria-label="Social links">
+      <a class="ft-soc-a" href="#" aria-label="Facebook">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+      <a class="ft-soc-a" href="#" aria-label="Instagram">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a class="ft-soc-a" href="https://wa.me/60123456789" target="_blank" aria-label="WhatsApp">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Custom cursor ──
+const cur = document.getElementById('cur');
+const curRing = document.getElementById('cur-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx + 'px';
+  cur.style.top = my + 'px';
+});
+
+(function animRing() {
+  rx += (mx - rx) * 0.1;
+  ry += (my - ry) * 0.1;
+  curRing.style.left = rx + 'px';
+  curRing.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cur.style.transform = 'translate(-50%,-50%) scale(2.5)';
+    curRing.style.width = '58px'; curRing.style.height = '58px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cur.style.transform = 'translate(-50%,-50%) scale(1)';
+    curRing.style.width = '36px'; curRing.style.height = '36px';
+  });
+});
+
+// Hide cursor on touch devices
+if ('ontouchstart' in window) {
+  cur.style.display = 'none';
+  curRing.style.display = 'none';
+  document.body.style.cursor = 'auto';
+}
+
+// ── Nav scroll ──
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  navEl.classList.toggle('scrolled', window.scrollY > 60);
+}, {passive:true});
+
+// ── Mobile nav ──
+const ham = document.getElementById('ham');
+const mobNav = document.getElementById('mob-nav');
+let navOpen = false;
+ham.addEventListener('click', () => {
+  navOpen = !navOpen;
+  mobNav.classList.toggle('open', navOpen);
+  ham.querySelectorAll('span')[0].style.transform = navOpen ? 'rotate(45deg) translate(5px,5px)' : '';
+  ham.querySelectorAll('span')[1].style.opacity = navOpen ? '0' : '1';
+  ham.querySelectorAll('span')[2].style.transform = navOpen ? 'rotate(-45deg) translate(5px,-5px)' : '';
+});
+document.querySelectorAll('.mob-link').forEach(a => a.addEventListener('click', () => {
+  navOpen = false; mobNav.classList.remove('open');
+  ham.querySelectorAll('span').forEach(s => { s.style.transform=''; s.style.opacity=''; });
+}));
+
+// ── Text scramble ──
+const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&';
+const finalWord = 'EXPLODE.';
+function scramble(el, final, duration = 1400) {
+  let start = null;
+  function frame(ts) {
+    if (!start) start = ts;
+    const p = Math.min((ts - start) / duration, 1);
+    const settled = Math.floor(p * final.length);
+    let out = '';
+    for (let i = 0; i < final.length; i++) {
+      if (i < settled) out += final[i];
+      else out += final[i] === '.' ? '.' : CHARS[Math.floor(Math.random() * CHARS.length)];
+    }
+    el.textContent = out;
+    if (p < 1) requestAnimationFrame(frame);
+    else el.textContent = final;
+  }
+  requestAnimationFrame(frame);
+}
+
+// ── Hero entry sequence ──
+window.addEventListener('load', () => {
+  // Eyebrow
+  setTimeout(() => document.getElementById('hero-eyebrow').classList.add('in'), 100);
+  // Lines
+  setTimeout(() => document.querySelectorAll('.hero-line-inner').forEach(el => el.classList.add('in')), 200);
+  // Scramble
+  setTimeout(() => scramble(document.getElementById('scramble-target'), finalWord, 1400), 700);
+  // Body
+  document.getElementById('hero-body').classList.add('in');
+  document.getElementById('hero-acts').classList.add('in');
+  document.getElementById('hero-stats').classList.add('in');
+});
+
+// ── Scroll reveal ──
+const rvEls = document.querySelectorAll('.rv');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+rvEls.forEach(el => obs.observe(el));
+
+// ── Smooth scroll ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+</body>
+</html>
